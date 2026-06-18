@@ -3,6 +3,10 @@ package com.kamina.digitallibrary.controller;
 import com.kamina.digitallibrary.dto.UserRequest;
 import com.kamina.digitallibrary.dto.UserResponse;
 import com.kamina.digitallibrary.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -20,34 +24,54 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/users")
 @RequiredArgsConstructor
+@Tag(name = "Users", description = "User CRUD endpoints")
 public class UserController {
 
     private final UserService userService;
 
     @GetMapping
+    @Operation(summary = "List users")
+    @ApiResponse(responseCode = "200", description = "Users listed")
     public List<UserResponse> findAll() {
         return userService.findAll();
     }
 
     @GetMapping("/{id}")
-    public UserResponse findById(@PathVariable Integer id) {
+    @Operation(summary = "Get user by id")
+    @ApiResponse(responseCode = "200", description = "User found")
+    @ApiResponse(responseCode = "404", description = "User not found")
+    public UserResponse findById(@Parameter(description = "User id") @PathVariable Integer id) {
         return userService.findById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Create user")
+    @ApiResponse(responseCode = "201", description = "User created")
+    @ApiResponse(responseCode = "400", description = "Invalid request")
+    @ApiResponse(responseCode = "409", description = "Email already exists")
     public UserResponse create(@Valid @RequestBody UserRequest request) {
         return userService.create(request);
     }
 
     @PutMapping("/{id}")
-    public UserResponse update(@PathVariable Integer id, @Valid @RequestBody UserRequest request) {
+    @Operation(summary = "Update user")
+    @ApiResponse(responseCode = "200", description = "User updated")
+    @ApiResponse(responseCode = "400", description = "Invalid request")
+    @ApiResponse(responseCode = "404", description = "User not found")
+    @ApiResponse(responseCode = "409", description = "Email already exists")
+    public UserResponse update(@Parameter(description = "User id") @PathVariable Integer id,
+            @Valid @RequestBody UserRequest request) {
         return userService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Integer id) {
+    @Operation(summary = "Delete user")
+    @ApiResponse(responseCode = "204", description = "User deleted")
+    @ApiResponse(responseCode = "404", description = "User not found")
+    @ApiResponse(responseCode = "409", description = "User referenced by books")
+    public void delete(@Parameter(description = "User id") @PathVariable Integer id) {
         userService.delete(id);
     }
 }
