@@ -26,6 +26,13 @@ public class BookService {
         return BookResponse.from(findEntity(id));
     }
 
+    @Transactional(readOnly = true)
+    public List<BookResponse> search(String title, String author, Integer year) {
+        return bookRepository.search(blankToNull(title), blankToNull(author), year).stream()
+                .map(BookResponse::from)
+                .toList();
+    }
+
     @Transactional
     public BookResponse create(Book book) {
         return BookResponse.from(bookRepository.save(book));
@@ -49,4 +56,7 @@ public class BookService {
                 .orElseThrow(() -> new NotFoundException("Book not found with id " + id));
     }
 
+    private String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value;
+    }
 }
