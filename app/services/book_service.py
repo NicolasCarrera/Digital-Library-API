@@ -36,11 +36,11 @@ def search(db: Session, title: str | None, author: str | None, year: int | None)
 
 
 def create(db: Session, request: BookRequest) -> BookResponse:
-    author = author_service.find_entity(db, request.autor_id)
-    user = user_service.find_entity(db, request.usuario_prestado_id) if request.usuario_prestado_id else None
+    author = author_service.find_entity(db, request.autorId)
+    user = user_service.find_entity(db, request.usuarioPrestadoId) if request.usuarioPrestadoId else None
     book = Book(
         titulo=request.titulo,
-        anio_publicacion=request.anio_publicacion,
+        anio_publicacion=request.anioPublicacion,
         autor=author,
         usuario_prestado=user,
     )
@@ -50,9 +50,9 @@ def create(db: Session, request: BookRequest) -> BookResponse:
 def update(db: Session, book_id: int, request: BookRequest) -> BookResponse:
     book = find_entity(db, book_id)
     book.titulo = request.titulo
-    book.anio_publicacion = request.anio_publicacion
-    book.autor = author_service.find_entity(db, request.autor_id)
-    book.usuario_prestado = user_service.find_entity(db, request.usuario_prestado_id) if request.usuario_prestado_id else None
+    book.anio_publicacion = request.anioPublicacion
+    book.autor = author_service.find_entity(db, request.autorId)
+    book.usuario_prestado = user_service.find_entity(db, request.usuarioPrestadoId) if request.usuarioPrestadoId else None
     return BookResponse.from_model(book_repository.save(db, book))
 
 

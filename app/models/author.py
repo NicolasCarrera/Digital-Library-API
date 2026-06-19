@@ -18,3 +18,7 @@ class Author(Base):
     fecha_nacimiento: Mapped[date | None] = mapped_column(Date)
 
     books: Mapped[list["Book"]] = relationship(back_populates="autor")
+
+    @property
+    def fechaNacimiento(self) -> date | None:
+        return self.fecha_nacimiento

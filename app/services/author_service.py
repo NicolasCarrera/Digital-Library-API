@@ -18,14 +18,14 @@ def find_entity(db: Session, author_id: int) -> Author:
 
 
 def create(db: Session, request: AuthorRequest) -> Author:
-    author = Author(nombre=request.nombre, fecha_nacimiento=request.fecha_nacimiento)
+    author = Author(nombre=request.nombre, fecha_nacimiento=request.fechaNacimiento)
     return author_repository.save(db, author)
 
 
 def update(db: Session, author_id: int, request: AuthorRequest) -> Author:
     author = find_entity(db, author_id)
     author.nombre = request.nombre
-    author.fecha_nacimiento = request.fecha_nacimiento
+    author.fecha_nacimiento = request.fechaNacimiento
     return author_repository.save(db, author)
 
 

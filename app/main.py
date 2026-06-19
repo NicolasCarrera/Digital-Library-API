@@ -1,4 +1,6 @@
 from datetime import datetime
+from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator
 
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -10,17 +12,20 @@ from app.api import api_router
 from app.core.errors import ConflictError, NotFoundError
 from app.db.session import Base, engine
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
 app = FastAPI(
     title="Digital Library API",
     docs_url="/api/v1/docs",
     openapi_url="/api/v1/openapi.json",
+    lifespan=lifespan,
 )
 app.include_router(api_router)
-
-
-@app.on_event("startup")
-def create_tables() -> None:
-    Base.metadata.create_all(bind=engine)
 
 
 @app.get("/api/v1/actuator/health", tags=["Health"])

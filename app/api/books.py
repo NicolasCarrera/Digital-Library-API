@@ -46,7 +46,7 @@ def delete(book_id: int, db: Session = Depends(get_db)) -> None:
 
 @router.post("/{book_id}/borrow", response_model=BookResponse)
 def borrow(book_id: int, request: BorrowRequest, db: Session = Depends(get_db)) -> BookResponse:
-    return book_service.borrow(db, book_id, request.user_id)
+    return book_service.borrow(db, book_id, request.userId)
 
 
 @router.post("/{book_id}/return", response_model=BookResponse)

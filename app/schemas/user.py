@@ -16,4 +16,4 @@ class UserResponse(BaseModel):
     id: int
     nombre: str
     email: EmailStr
-    fecha_registro: datetime = Field(alias="fechaRegistro")
+    fechaRegistro: datetime

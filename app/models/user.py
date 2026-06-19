@@ -19,3 +19,7 @@ class User(Base):
     fecha_registro: Mapped[datetime] = mapped_column(DateTime, nullable=False, server_default=func.now())
 
     books: Mapped[list["Book"]] = relationship(back_populates="usuario_prestado")
+
+    @property
+    def fechaRegistro(self) -> datetime:
+        return self.fecha_registro
