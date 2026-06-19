@@ -11,6 +11,10 @@ def parse_dd_mm_yyyy(value: Any) -> date | None:
 
 
 class AuthorRequest(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={"example": {"nombre": "Gabriel Garcia Marquez", "fechaNacimiento": "06/03/1927"}}
+    )
+
     nombre: str = Field(min_length=1)
     fechaNacimiento: date | None = None
 
@@ -21,7 +25,10 @@ class AuthorRequest(BaseModel):
 
 
 class AuthorResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(
+        from_attributes=True,
+        json_schema_extra={"example": {"id": 1, "nombre": "Gabriel Garcia Marquez", "fechaNacimiento": "06/03/1927"}},
+    )
 
     id: int
     nombre: str

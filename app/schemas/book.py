@@ -1,9 +1,15 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.book import Book
 
 
 class BookRequest(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {"titulo": "Cien anos de soledad", "anioPublicacion": 1967, "autorId": 1}
+        }
+    )
+
     titulo: str = Field(min_length=1)
     anioPublicacion: int | None = None
     autorId: int
@@ -11,10 +17,27 @@ class BookRequest(BaseModel):
 
 
 class BorrowRequest(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"example": {"userId": 1}})
+
     userId: int
 
 
 class BookResponse(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "id": 1,
+                "titulo": "Cien anos de soledad",
+                "anioPublicacion": 1967,
+                "autorId": 1,
+                "autorNombre": "Gabriel Garcia Marquez",
+                "usuarioPrestadoId": None,
+                "usuarioPrestadoNombre": None,
+                "disponible": True,
+            }
+        }
+    )
+
     id: int
     titulo: str
     anioPublicacion: int | None

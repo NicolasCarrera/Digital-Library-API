@@ -2,6 +2,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class LoginRequest(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"example": {"username": "admin", "password": "admin"}})
+
     username: str = Field(min_length=1)
     password: str = Field(min_length=1)
 

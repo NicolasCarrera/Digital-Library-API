@@ -1,12 +1,24 @@
 # Digital Library API - FastAPI
 
-Base vacia para recrear API de biblioteca digital en Python con FastAPI.
+API REST para biblioteca digital. Gestiona usuarios, autores, libros, busqueda, prestamos y devoluciones.
+
+## Tecnico
+
+- Python 3.12 + FastAPI.
+- PostgreSQL con SQLAlchemy ORM.
+- JWT Bearer simple.
+- Swagger automatico en FastAPI.
+- Tests con pytest, mocks y cobertura minima 80%.
 
 ## Configuracion
 
-Python requerido: `3.12+`.
+Copiar variables locales:
 
-Crear entorno virtual:
+```bash
+cp .env.example .env
+```
+
+Crear entorno e instalar dependencias:
 
 ```bash
 python3 -m venv .venv
@@ -14,44 +26,78 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Variables locales:
+Levantar PostgreSQL local:
 
 ```bash
-cp .env.example .env
+docker compose up -d
 ```
 
-## Ejecutar
+Ejecutar API:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Swagger UI:
+API:
 
 ```text
-http://localhost:8000/docs
+http://localhost:8000/api/v1
 ```
 
-## Estructura
+Swagger:
 
 ```text
-app/
-  api/           rutas FastAPI
-  core/          configuracion y seguridad
-  db/            conexion DB y migraciones
-  models/        modelos ORM
-  repositories/  acceso a datos
-  schemas/       DTOs/Pydantic
-  services/      reglas de negocio
-tests/           pruebas
+http://localhost:8000/api/v1/docs
 ```
 
-## Plan
+## Autenticacion
 
-1. Reusar schema PostgreSQL de version Spring Boot: `users`, `authors`, `books`.
-2. Crear modelos SQLAlchemy equivalentes.
-3. Crear schemas Pydantic con fechas `dd/MM/yyyy`.
-4. Implementar CRUD usuarios/autores/libros.
-5. Implementar busqueda, prestamo y devolucion.
-6. Implementar JWT simple.
-7. Agregar tests con mocks y cobertura minima 80%.
+```bash
+curl -X POST http://localhost:8000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin"}'
+```
+
+Usar token:
+
+```bash
+curl http://localhost:8000/api/v1/books \
+  -H "Authorization: Bearer <TOKEN>"
+```
+
+## Endpoints
+
+Usuarios:
+
+- `GET /api/v1/users`
+- `GET /api/v1/users/{id}`
+- `POST /api/v1/users`
+- `PUT /api/v1/users/{id}`
+- `DELETE /api/v1/users/{id}`
+
+Autores:
+
+- `GET /api/v1/authors`
+- `GET /api/v1/authors/{id}`
+- `POST /api/v1/authors`
+- `PUT /api/v1/authors/{id}`
+- `DELETE /api/v1/authors/{id}`
+
+Libros:
+
+- `GET /api/v1/books`
+- `GET /api/v1/books/{id}`
+- `POST /api/v1/books`
+- `PUT /api/v1/books/{id}`
+- `DELETE /api/v1/books/{id}`
+- `GET /api/v1/books/search?title=&author=&year=`
+- `POST /api/v1/books/{bookId}/borrow`
+- `POST /api/v1/books/{bookId}/return`
+
+## Tests Y Cobertura
+
+```bash
+pytest
+```
+
+La cobertura minima configurada es 80%.
