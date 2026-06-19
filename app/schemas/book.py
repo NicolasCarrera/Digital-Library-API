@@ -1,27 +1,33 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.book import Book
 
 
 class BookRequest(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
     titulo: str = Field(min_length=1)
-    anio_publicacion: int | None = None
-    autor_id: int
-    usuario_prestado_id: int | None = None
+    anio_publicacion: int | None = Field(default=None, alias="anioPublicacion")
+    autor_id: int = Field(alias="autorId")
+    usuario_prestado_id: int | None = Field(default=None, alias="usuarioPrestadoId")
 
 
 class BorrowRequest(BaseModel):
-    user_id: int
+    model_config = ConfigDict(populate_by_name=True)
+
+    user_id: int = Field(alias="userId")
 
 
 class BookResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
     id: int
     titulo: str
-    anio_publicacion: int | None
-    autor_id: int
-    autor_nombre: str
-    usuario_prestado_id: int | None
-    usuario_prestado_nombre: str | None
+    anio_publicacion: int | None = Field(alias="anioPublicacion")
+    autor_id: int = Field(alias="autorId")
+    autor_nombre: str = Field(alias="autorNombre")
+    usuario_prestado_id: int | None = Field(alias="usuarioPrestadoId")
+    usuario_prestado_nombre: str | None = Field(alias="usuarioPrestadoNombre")
     disponible: bool
 
     @classmethod

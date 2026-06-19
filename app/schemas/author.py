@@ -11,8 +11,10 @@ def parse_dd_mm_yyyy(value: Any) -> date | None:
 
 
 class AuthorRequest(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
     nombre: str = Field(min_length=1)
-    fecha_nacimiento: date | None = None
+    fecha_nacimiento: date | None = Field(default=None, alias="fechaNacimiento")
 
     @field_validator("fecha_nacimiento", mode="before")
     @classmethod
@@ -25,7 +27,7 @@ class AuthorResponse(BaseModel):
 
     id: int
     nombre: str
-    fecha_nacimiento: date | None = None
+    fecha_nacimiento: date | None = Field(default=None, alias="fechaNacimiento")
 
     @field_serializer("fecha_nacimiento")
     def serialize_fecha_nacimiento(self, value: date | None) -> str | None:

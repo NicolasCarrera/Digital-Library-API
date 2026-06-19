@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class LoginRequest(BaseModel):
@@ -7,6 +7,8 @@ class LoginRequest(BaseModel):
 
 
 class LoginResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
     token: str
-    token_type: str = "Bearer"
-    expires_in_minutes: int
+    token_type: str = Field(default="Bearer", alias="tokenType")
+    expires_in_minutes: int = Field(alias="expiresInMinutes")
