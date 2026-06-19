@@ -1,8 +1,15 @@
 package com.kamina.digitallibrary.controller;
 
+import static com.kamina.digitallibrary.config.OpenApiExamples.AUTHOR_REQUEST;
+import static com.kamina.digitallibrary.config.OpenApiExamples.AUTHOR_RESPONSE;
+import static com.kamina.digitallibrary.config.OpenApiExamples.BAD_REQUEST;
+import static com.kamina.digitallibrary.config.OpenApiExamples.NOT_FOUND;
+
 import com.kamina.digitallibrary.dto.AuthorRequest;
 import com.kamina.digitallibrary.dto.AuthorResponse;
 import com.kamina.digitallibrary.service.AuthorService;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -38,8 +45,8 @@ public class AuthorController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get author by id")
-    @ApiResponse(responseCode = "200", description = "Author found")
-    @ApiResponse(responseCode = "404", description = "Author not found")
+    @ApiResponse(responseCode = "200", description = "Author found", content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "author-response", value = AUTHOR_RESPONSE)))
+    @ApiResponse(responseCode = "404", description = "Author not found", content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "not-found", value = NOT_FOUND)))
     public AuthorResponse findById(@Parameter(description = "Author id") @PathVariable Integer id) {
         return authorService.findById(id);
     }
@@ -47,18 +54,21 @@ public class AuthorController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create author", description = "fechaNacimiento accepts dd/MM/yyyy")
-    @ApiResponse(responseCode = "201", description = "Author created")
-    @ApiResponse(responseCode = "400", description = "Invalid request")
-    public AuthorResponse create(@Valid @RequestBody AuthorRequest request) {
+    @ApiResponse(responseCode = "201", description = "Author created", content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "author-response", value = AUTHOR_RESPONSE)))
+    @ApiResponse(responseCode = "400", description = "Invalid request", content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "bad-request", value = BAD_REQUEST)))
+    public AuthorResponse create(
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "author-request", value = AUTHOR_REQUEST)))
+            @Valid @RequestBody AuthorRequest request) {
         return authorService.create(request);
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Update author", description = "fechaNacimiento accepts dd/MM/yyyy")
-    @ApiResponse(responseCode = "200", description = "Author updated")
-    @ApiResponse(responseCode = "400", description = "Invalid request")
-    @ApiResponse(responseCode = "404", description = "Author not found")
+    @ApiResponse(responseCode = "200", description = "Author updated", content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "author-response", value = AUTHOR_RESPONSE)))
+    @ApiResponse(responseCode = "400", description = "Invalid request", content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "bad-request", value = BAD_REQUEST)))
+    @ApiResponse(responseCode = "404", description = "Author not found", content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "not-found", value = NOT_FOUND)))
     public AuthorResponse update(@Parameter(description = "Author id") @PathVariable Integer id,
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "author-request", value = AUTHOR_REQUEST)))
             @Valid @RequestBody AuthorRequest request) {
         return authorService.update(id, request);
     }
