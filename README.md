@@ -58,12 +58,14 @@ curl -X POST http://localhost:8000/api/v1/auth/login \
   -d '{"username":"admin","password":"admin"}'
 ```
 
-Usar token:
+Usar token por curl:
 
 ```bash
 curl http://localhost:8000/api/v1/books \
   -H "Authorization: Bearer <TOKEN>"
 ```
+
+En Swagger, primero ejecuta `/api/v1/auth/login`, copia `token`, presiona `Authorize` y pega solo el token. Swagger agregara `Bearer` al header.
 
 ## Endpoints
 

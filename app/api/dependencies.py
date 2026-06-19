@@ -1,15 +1,23 @@
+from typing import Annotated
+
 from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.core.security import decode_access_token
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
+bearer_scheme = HTTPBearer(auto_error=False)
 
 
-def require_auth(token: str = Depends(oauth2_scheme)) -> str:
-    username = decode_access_token(token)
+def require_auth(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)]) -> str:
+    if not credentials:
+        raise_auth_error()
+    username = decode_access_token(credentials.credentials)
     if username:
         return username
+    raise_auth_error()
+
+
+def raise_auth_error() -> None:
     raise HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Invalid or expired token",
